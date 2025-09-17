@@ -1,0 +1,227 @@
+/* ------------------- */
+/* RESET E VARIÁVEIS   */
+/* ------------------- */
+:root {
+    --background-color: #0a0a0a; /* Preto profundo */
+    --surface-color: #1a1a1a;   /* Preto um pouco mais claro para os cards */
+    --primary-color: #00ff99;   /* Verde vibrante principal */
+    --text-color: #e0e0e0;      /* Cinza claro para texto */
+    --text-dark: #111;          /* Texto escuro para botões verdes */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.highlight {
+    color: var(--primary-color);
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #fff;
+}
+
+/* ------------------- */
+/* CABEÇALHO E NAVEGAÇÃO */
+/* ------------------- */
+header {
+    background-color: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #222;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-style: italic;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav ul li a {
+    padding: 5px 10px;
+    font-weight: 700;
+}
+
+/* ------------------- */
+/* SEÇÃO HERO (PRINCIPAL) */
+/* ------------------- */
+.hero {
+    /* NOVIDADE: Imagem de fundo com sobreposição escura */
+    background-image: 
+        linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+        url('../photos/Gemini_Generated_Image_4enm5d4enm5d4enm.png'); /* << TROQUE ESTA URL PELA SUA IMAGEM */
+    background-size: cover;
+    background-position: center;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 80vh;
+    padding: 40px 0;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin-bottom: 2rem;
+}
+
+.cta-button {
+    background-color: var(--primary-color);
+    color: var(--text-dark);
+    padding: 15px 30px;
+    border-radius: 5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta-button:hover {
+    color: var(--text-dark);
+    transform: scale(1.05);
+    box-shadow: 0 0 15px var(--primary-color);
+}
+
+/* ------------------- */
+/* SEÇÕES E CARDS      */
+/* ------------------- */
+.section {
+    padding: 60px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    font-family: 'Roboto Mono', monospace;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background-color: var(--surface-color);
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid #222;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-color);
+}
+
+.card-title {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+/* Estilo específico para cards de planos */
+.plan-card {
+    text-align: center;
+}
+
+.price {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 15px 0;
+}
+
+.period {
+    font-size: 1rem;
+    color: var(--text-color);
+}
+
+.featured {
+    border: 2px solid var(--primary-color);
+    transform: scale(1.05);
+}
+
+/* ------------------- */
+/* CONTATO E RODAPÉ    */
+/* ------------------- */
+#contato {
+    text-align: center;
+}
+
+#contato p {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+#contato .cta-button {
+    margin-top: 20px;
+    display: inline-block;
+}
+
+footer {
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px;
+    border-top: 1px solid #222;
+    font-size: 0.9rem;
+}
+
+/* ------------------- */
+/* RESPONSIVIDADE      */
+/* ------------------- */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
